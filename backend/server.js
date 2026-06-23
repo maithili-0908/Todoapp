@@ -14,11 +14,13 @@ app.use(
   cors({
     origin: [
       "http://localhost:5173",
-      "https://YOUR_NETLIFY_SITE.netlify.app"
+      "https://todoappmai.netlify.app"
     ],
+    methods: ["GET", "POST", "PATCH", "DELETE"],
     credentials: true
   })
 );
+
 app.use(express.json());
 
 app.get("/", (_req, res) => {
@@ -31,7 +33,7 @@ mongoose
   .connect(MONGO_URI)
   .then(() => {
     app.listen(PORT, () => {
-      console.log(`Server running on http://localhost:${PORT}`);
+      console.log(`Server running on port ${PORT}`);
     });
   })
   .catch((error) => {
